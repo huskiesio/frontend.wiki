@@ -1,0 +1,1 @@
+IPC API exposed from main process detailed here.
