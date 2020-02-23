@@ -1,1 +1,1 @@
-IPC API exposed from main process detailed [here](huskiesio/frontend/wiki/IPC-API).
+IPC API exposed from main process detailed [here](/huskiesio/frontend/wiki/IPC-API).
