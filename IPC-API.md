@@ -4,7 +4,7 @@ To register the various IPC handlers (the API, effectively) after each program s
 
 ```typescript
 import { registerHandlers } from "main/api/ipc-handler";
-registerHandlers(); // Handlers are now ready to go.
+registerHandlers(window.webContents); // Handlers are now ready to go.
 ```
 
 ## How the API Docs will be structured
@@ -26,7 +26,7 @@ ipcRenderer.on("event-name", (eventInfo: EventInfoType): any => { /* Do stuff */
 
 
 
-## Main Process API Documentation
+## Invokable Functions
 
 #### `sign-up`
 ```typescript
@@ -48,7 +48,7 @@ let argument: { threadID: string, message: string } = /* something */;
 let result: string = await ipcRenderer.invoke("send-message", argument);
 ```
 
-#### `new-conversation`
+#### `create-conversation`
 ```typescript
 // Not yet written
 let argument: unknown = /* something */;
@@ -73,7 +73,20 @@ let argument: { name?: string, tagline?: string } = /* something */;
 await ipcRenderer.invoke("set-group-info", argument); // returns void
 ```
 
-## Renderer Process API Documentation
+## Events
 
+#### `new-message`
+```typescript
+ipcRenderer.on("new-message", (message: Message): any => {
+    // handle new message
+});
+```
+Typings for `Message` [here.](https://github.com/huskiesio/bot/blob/master/ts/types.ts#L52)
 
+#### `group-info-changed`
+```typescript
+ipcRenderer.on("group-info-changed", (info: { threadID: string, name: string, tagline: string }): any => {
+    // handle group info changes
+});
+```
 
