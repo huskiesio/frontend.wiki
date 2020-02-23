@@ -35,6 +35,11 @@ let argument: unknown = /* something */;
 await ipcRenderer.invoke("sign-up", argument); // returns void
 ```
 
+#### `is-signed-in`
+```typescript
+let result: boolean = await ipcRenderer.invoke("is-signed-in", undefined);
+```
+
 #### `sign-in`
 This must be done before calling any of the below commands.
 ```typescript
@@ -55,6 +60,12 @@ Typings for `Message` [here.](https://github.com/huskiesio/bot/blob/master/ts/ty
 let argument: unknown = /* something */;
 let result: unknown = await ipcRenderer.invoke("new-conversation", argument);
 ```
+
+#### `get-user-info`
+```typescript
+let result: UserInfo = await ipcRenderer.invoke("get-user-info", undefined);
+```
+`UserInfo` is an exported type in `ipc-handler.ts`.
 
 #### `search-users`
 ```typescript
