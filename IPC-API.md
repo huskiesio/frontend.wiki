@@ -45,8 +45,9 @@ await ipcRenderer.invoke("sign-in", argument); // returns void
 #### `send-message`
 ```typescript
 let argument: { threadID: string, message: string } = /* something */;
-let result: string = await ipcRenderer.invoke("send-message", argument);
+let result: Message = await ipcRenderer.invoke("send-message", argument);
 ```
+Typings for `Message` [here.](https://github.com/huskiesio/bot/blob/master/ts/types.ts#L52)
 
 #### `create-conversation`
 ```typescript
